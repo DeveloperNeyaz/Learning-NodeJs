@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Book List</h1>
+    <table border="4">
+      <tr>
+        <td>SR No.</td>
+        <td>Book Title</td>
+        <td>Author Name</td>
+        <td>Category</td>
+        <td>Edit</td>
+        <td>Update</td>
+      </tr>
+
+      <% list1.forEach(( list2 , srNum) => { %>
+        <tr>
+          <td><%= srNum + 1 %></td>
+          <td><%= list2.bookTitle %></td>
+          <td><%= list2.authorName %></td>
+          <td><%= list2.category %></td>
+          <td><a href="/edit-book/<%= list2._id %>">Edit</a></td>
+          <td><a href="/delete-book/<%= list2._id %>">Delete</a></td>
+        </tr>
+      <% }) %>
+    </table>
+
+    <!--Pagination-->
+    <!--Prev Page-->
+    <li class="<%= currentPage === 1 ? 'disabled' : '' %>">
+      <a href="/book-list?page=<%= currentPage > 1 ? currentPage - 1 : 1 %>">Prev</a>
+    </li>
+
+    <!-- Page Numbers -->
+     <% for(let i=1; i <= totalPages; i++ ) { %>
+      <li class="<%= currentPage === i ? 'active' : '' %>">
+        <a href="/book-list?page=<%= i %>"><%= i %></a>
+      </li>
+    <% } %>
+
+    <!-- Next Page-->
+     <li class="<%= currentPage === totalPages ? 'disabled' : '' %>">
+      <a href="/book-list?page=<%= currentPage < totalPages ? currentPage + 1 : totalPages %>">Next</a>
+     </li>
+
+     <a href="/home-page">Home Page</a>
+  </body>
+</html>

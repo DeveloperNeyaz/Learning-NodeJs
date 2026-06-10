@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <style>
+      /* General Page Styling - Matching your Register Page */
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      /* Container for the form */
+      .login-container {
+        background-color: #ffffff;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 380px;
+      }
+
+      h2 {
+        margin-top: 0;
+        color: #333;
+        text-align: center;
+      }
+
+      p {
+        color: #666;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid #eee;
+        margin: 20px 0;
+      }
+
+      /* Labels and Inputs */
+      label {
+        display: block;
+        margin-bottom: 5px;
+        color: #555;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 12px;
+        margin-bottom: 20px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 14px;
+      }
+
+      input:focus {
+        border-color: #4a90e2;
+        outline: none;
+        background-color: #fafafa;
+      }
+
+      /* Login Button */
+      .login-btn {
+        background-color: #4a90e2;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        width: 100%;
+        font-size: 16px;
+        font-weight: bold;
+        transition: background-color 0.3s ease;
+      }
+
+      .login-btn:hover {
+        background-color: #357abd;
+      }
+
+      /* Links at the bottom */
+      .footer-links {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 13px;
+        color: #777;
+      }
+
+      .footer-links a {
+        color: #4a90e2;
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        text-decoration: underline;
+      }
+
+      .forgot-password {
+        display: block;
+        margin-bottom: 15px;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <form action="/login" method="POST">
+        <h2>Login</h2>
+        <p>Welcome back! Please login to your account.</p>
+        <hr />
+
+        <label for="userEmail">Email</label>
+        <input
+          type="email"
+          id="userEmail"
+          name="userEmail"
+          placeholder="example@mail.com"
+          required
+        />
+
+        <label for="userPassword">Password</label>
+        <input
+          type="password"
+          id="userPassword"
+          name="userPassword"
+          placeholder="••••••••"
+          required
+        />
+
+        <a href="#" class="footer-links forgot-password">Forgot password?</a>
+
+        <button type="submit" class="login-btn">Login</button>
+
+        <div class="footer-links">
+          Don't have an account? <a href="/register-page">Register here</a>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

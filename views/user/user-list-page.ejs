@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Edit Page</title>
+</head>
+<body>
+    <h1>All User Details</h1>
+    <table border="5">
+        <tr>
+            <td>SR</td>
+            <td>Full Name</td>
+            <td>Email</td>
+            <td>Reason For Contact</td>
+            <td>Message</td>
+            <td>Edit</td>
+            <td>Delete</td>
+        </tr>
+
+        <% userList.forEach((getUser , index) => { %>
+        <tr>
+            <td><%= index + 1 %></td>
+            <td><%= getUser.name %></td>
+            <td><%= getUser.email %></td>
+            <td><%= getUser.subject %></td>
+            <td><%= getUser.message %></td>
+            <td><a href="/user-edit/<%= getUser._id %>">Edit</a></td>
+            <td><a href="/user-dalete/<%= getUser._id %>">Delete</a></td>
+        </tr>
+        <% }) %>
+    </table>
+    <br><br>
+    <button><a href="/user-home-page">Home Page</a></button>
+</body>
+</html>

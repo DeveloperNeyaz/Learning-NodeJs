@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Page</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Form Container */
+        .container {
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 24px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #34495e;
+            font-size: 14px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #dcdde1;
+            border-radius: 6px;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.3s;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+
+        input[type="text"]:focus {
+            border-color: #3498db;
+        }
+
+        /* Button Styling */
+        .btn-update {
+            width: 100%;
+            padding: 12px;
+            background-color: #27ae60; /* Green for Update */
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-bottom: 15px;
+        }
+
+        .btn-update:hover {
+            background-color: #219150;
+        }
+
+        /* Navigation Buttons Row */
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-buttons a {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            background-color: #3498db;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+
+        .nav-buttons a:hover {
+            background-color: #2980b9;
+        }
+
+        button:active, .nav-buttons a:active {
+            transform: scale(0.98);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Update Details</h1>
+
+        <form action="/cric-update/<%= eddit1._id %>" method="POST">
+            <label for="name">Full Name</label>
+            <input type="text" name="name" value="<%= eddit1.name %>">
+
+            <label for="email">Email Address</label>
+            <input type="text" name="email" value="<%= eddit1.email %>">
+
+            <label for="age">Age</label>
+            <input type="text" name="age" value="<%= eddit1.age %>">
+
+            <label for="matches">Total Matches</label>
+            <input type="text" name="matches" value="<%= eddit1.matches %>">
+
+            <label for="state">State</label>
+            <input type="text" name="state" value="<%= eddit1.state %>">
+
+            <button type="submit" class="btn-update">Update Cricketer</button>
+        </form>
+
+        <div class="nav-buttons">
+            <a href="/cric-list">List Page</a>
+            <a href="/cric-home">Home Page</a>
+        </div>
+    </div>
+
+</body>
+</html>

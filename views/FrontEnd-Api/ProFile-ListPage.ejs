@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>List Page</title>
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 2rem;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Dashboard Container Wrapper */
+        .dashboard-container {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 1200px;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Top Header Action Row */
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #f1f5f9;
+            padding-bottom: 1rem;
+        }
+
+        .dashboard-header h1 {
+            font-size: 1.8rem;
+            color: #1a1a1a;
+        }
+
+        /* Clean Global Link Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-logout {
+            background-color: #ef4444;
+            color: #ffffff;
+        }
+
+        .btn-logout:hover {
+            background-color: #dc2626;
+        }
+
+        /* Responsive Table Container Wrapper */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-bottom: 2rem;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+        }
+
+        /* Modernized Table Styling */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.95rem;
+            background-color: #ffffff;
+        }
+
+        th {
+            background-color: #f8fafc;
+            color: #4a5568;
+            font-weight: 600;
+            padding: 1rem;
+            border-bottom: 2px solid #cbd5e1;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Action Links Inside Table */
+        .action-link {
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .edit-link {
+            color: #2563eb;
+        }
+
+        .edit-link:hover {
+            text-decoration: underline;
+        }
+
+        .delete-link {
+            color: #ef4444;
+        }
+
+        .delete-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Modern Pagination Wrapper Component */
+        .pagination-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .pagination {
+            display: flex;
+            list-style: none;
+            gap: 0.35rem;
+            background: #fff;
+            padding: 0.5rem;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .pagination li a {
+            display: block;
+            padding: 0.5rem 0.9rem;
+            color: #4a5568;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: 4px;
+            transition: all 0.2s ease;
+        }
+
+        .pagination li:hover:not(.disabled):not(.disable) a {
+            background-color: #f1f5f9;
+            color: #1a1a1a;
+        }
+
+        /* Active State logic styling */
+        .pagination li.active a {
+            background-color: #2563eb;
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* Disabled state styling for boundaries */
+        .pagination li.disabled a,
+        .pagination li.disable a {
+            color: #cbd5e1;
+            pointer-events: none;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        
+        <!-- Header Top Bar Container -->
+        <header class="dashboard-header">
+            <h1>List Page</h1>
+            <div class="header-actions">
+                <a href="/profile-page" class="btn btn-primary" style="margin-right: 0.5rem;">Add New Member</a>
+                <a href="/logout" class="btn btn-logout">Logout</a>
+            </div>
+        </header>
+
+        <!-- Main Responsive Table Panel -->
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SR Num</th>
+                        <th>Profile Pic</th>
+                        <th>First Name</th>
+                        <th>Last Name</th>
+                        <th>Email Id</th>
+                        <th>Phone No.</th>
+                        <th>Gender</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <% list1.forEach((list2, SrNum ) => { %>
+                        <tr>
+                            <td><strong><%= SrNum + 1 %></strong></td>
+                            <td><%= list2.profilePic %></td>
+                            <td><%= list2.FirstName %></td>
+                            <td><%= list2.LastName %></td>
+                            <td><%= list2.Email %></td>
+                            <td><%= list2.Phone %></td>
+                            <td><%= list2.Gender %></td>
+                            <td><a href="/edit-page/<%= list2._id %>" class="action-link edit-link">Edit</a></td>
+                            <td><a href="/delit-info/<%= list2._id %>" class="action-link delete-link">Delete</a></td>
+                        </tr>
+                    <% }) %>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Bar Bottom -->
+        <nav class="pagination-wrapper">
+            <ul class="pagination">
+                <!-- Prev Page Button -->
+                <li class="<%= currentPage === 1 ? 'disabled' : '' %>">
+                    <a href="/list-page?page=<%= currentPage > 1 ? currentPage - 1 : 1 %>">« Prev</a>
+                </li>
+
+                <!-- Page Iteration Links -->
+                <% for(let i = 1; i <= totalPages; i++) { %>
+                    <li class="<%= currentPage === i ? 'active' : '' %>">
+                        <a href="/list-page?page=<%= i %>"><%= i %></a>
+                    </li>
+                <% } %>
+
+                <!-- Next Page Button -->
+                <li class="<%= currentPage === totalPages ? 'disable' : '' %>">
+                    <a href="/list-page?page=<%= currentPage < totalPages ? currentPage + 1 : totalPages %>">Next »</a>
+                </li>
+            </ul>
+        </nav>
+
+    </div>
+
+</body>
+</html>

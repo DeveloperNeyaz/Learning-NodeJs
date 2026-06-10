@@ -1,0 +1,300 @@
+<style>
+  /* Global Variables needed for the Nav and Page */
+  :root {
+    --primary: #064e3b; /* Deep Emerald */
+    --accent: #fbbf24; /* Warm Amber */
+    --bg-soft: #fdfcf7; /* Ivory Cream */
+    --text-main: #1f2937;
+    --glass: rgba(255, 255, 255, 0.9);
+    --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  }
+
+  body {
+    background-color: var(--bg-soft);
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+  }
+
+  /* --- Floating Navigation Bar --- */
+  nav {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1100px; /* Fixed width to match layout style */
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 50px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    z-index: 1000;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+  }
+
+  .logo h1 {
+    font-size: 1.4rem;
+    color: var(--primary);
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin: 0;
+  }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+    margin: 0;
+    padding: 0;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-main);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+  }
+
+  .nav-links a:hover {
+    color: var(--primary);
+  }
+
+  /* --- Programs Layout Adjustment --- */
+  .programs-wrapper {
+    width: 1200px;
+    margin: 140px auto 80px; /* Increased top margin for the fixed nav */
+    padding-bottom: 80px;
+  }
+
+  .programs-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .programs-header h2 {
+    font-size: 3rem;
+    color: var(--primary);
+    letter-spacing: -1px;
+  }
+
+  .programs-header .sub-text {
+    color: #6b7280;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    font-style: italic;
+  }
+
+  .program-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px 30px;
+  }
+
+  .program-card {
+    background: #ffffff;
+    border-radius: 30px;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.03);
+    border: 1px solid #f1f1f1;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-card:hover {
+    transform: translateY(-12px);
+    border-color: var(--accent);
+    box-shadow: 0 25px 50px rgba(6, 78, 59, 0.1);
+  }
+
+  .program-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+  }
+
+  /* Course Images */
+  .img-cs {
+    background-image: url("https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=600&q=80");
+  }
+  .img-fin {
+    background-image: url("https://images.unsplash.com/photo-1454165833767-131438967469?auto=format&fit=crop&w=600&q=80");
+  }
+  .img-arch {
+    background-image: url("https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=600&q=80");
+  }
+  .img-bio {
+    background-image: url("https://images.unsplash.com/photo-1532187863486-abf9d39d691d?auto=format&fit=crop&w=600&q=80");
+  }
+  .img-media {
+    background-image: url("https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=600&q=80");
+  }
+  .img-robot {
+    background-image: url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=600&q=80");
+  }
+
+  .program-content {
+    padding: 30px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .program-badge {
+    width: fit-content;
+    background: #fdf6b2;
+    color: #723b13;
+    padding: 4px 14px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    border-radius: 50px;
+    margin-bottom: 15px;
+    letter-spacing: 0.5px;
+  }
+
+  .program-card h4 {
+    font-size: 1.5rem;
+    color: var(--primary);
+    margin-bottom: 12px;
+  }
+
+  .program-card p {
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.5;
+    margin-bottom: 30px;
+  }
+
+  .btn-apply {
+    margin-top: auto;
+    display: block;
+    padding: 16px;
+    text-align: center;
+    background: var(--primary);
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    border-radius: 15px;
+    transition: var(--transition);
+    border: 2px solid transparent;
+  }
+
+  .btn-apply:hover {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+  }
+</style>
+
+<!-- Navigation -->
+<nav>
+  <div class="logo">
+    <h1>GRANDview.</h1>
+  </div>
+  <ul class="nav-links">
+    <ul class="nav-links">
+      <li><a href="/college-home-Page">Home Page</a></li>
+      <li><a href="#">Explore</a></li>
+      <li><a href="/program-page">Programs</a></li>
+      <li><a href="/college-list">List Page</a></li>
+      <li><a href="#">Research</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </ul>
+</nav>
+
+<!-- Programs Content -->
+<div class="programs-wrapper">
+  <div class="programs-header">
+    <h2>Undergraduate & Graduate Programs</h2>
+    <p class="sub-text">
+      Join a community where your ambitions are nurtured by world-class
+      educators.
+    </p>
+  </div>
+
+  <div class="program-grid">
+    <div class="program-card">
+      <div class="program-image img-cs"></div>
+      <div class="program-content">
+        <span class="program-badge">Engineering</span>
+        <h4>Computer Science</h4>
+        <p>
+          Advanced studies in Software Engineering, Cybersecurity, and Machine
+          Learning.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-image img-fin"></div>
+      <div class="program-content">
+        <span class="program-badge">Finance</span>
+        <h4>Global Economics</h4>
+        <p>
+          Analyzing market trends and international trade policies in a shifting
+          global economy.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-image img-arch"></div>
+      <div class="program-content">
+        <span class="program-badge">Arts</span>
+        <h4>Digital Architecture</h4>
+        <p>
+          Bridging the gap between classical structural design and modern
+          smart-city technology.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-image img-bio"></div>
+      <div class="program-content">
+        <span class="program-badge">Science</span>
+        <h4>Biomedical Research</h4>
+        <p>
+          Exploring the frontiers of genetics and medical technology to improve
+          human health.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-image img-media"></div>
+      <div class="program-content">
+        <span class="program-badge">Communication</span>
+        <h4>Modern Media</h4>
+        <p>
+          A deep dive into digital storytelling, journalism, and social
+          influence in the 21st century.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+
+    <div class="program-card">
+      <div class="program-image img-robot"></div>
+      <div class="program-content">
+        <span class="program-badge">Innovation</span>
+        <h4>Advanced Robotics</h4>
+        <p>
+          Designing the next generation of autonomous systems and industrial
+          automation.
+        </p>
+        <a href="/apply-program-page" class="btn-apply">Apply For Program</a>
+      </div>
+    </div>
+  </div>
+</div>

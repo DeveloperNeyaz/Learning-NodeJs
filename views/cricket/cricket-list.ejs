@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cricket List</title>
+    <style>
+        /* General Page Styling */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8f9fa;
+            color: #333;
+            padding: 40px 20px;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+
+        /* Top Action Container */
+        .top-actions {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: flex-end; /* Puts "Add New Player" on the right */
+            margin-bottom: 20px;
+        }
+
+        .btn-add {
+            text-decoration: none;
+            padding: 10px 20px;
+            background-color: #27ae60;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn-add:hover {
+            background-color: #219150;
+        }
+
+        /* Table Styling */
+        table {
+            width: 100%;
+            max-width: 1100px;
+            border-collapse: collapse;
+            background-color: #fff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        tr:first-child {
+            background-color: #3498db;
+            color: #ffffff;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        tr:nth-of-type(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+
+        /* Action Links (Edit/Delete) */
+        .action-link {
+            text-decoration: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            transition: 0.3s;
+            display: inline-block;
+        }
+
+        .btn-edit {
+            color: #3498db;
+            border: 1px solid #3498db;
+        }
+
+        .btn-edit:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        .btn-delete {
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+        }
+
+        .btn-delete:hover {
+            background-color: #e74c3c;
+            color: white;
+        }
+
+        /* Bottom Nav Button */
+        .nav-container {
+            width: 100%;
+            max-width: 1100px;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .btn-home {
+            text-decoration: none;
+            padding: 12px 25px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-home:hover {
+            background-color: #1a252f;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Cricket List Page</h1>
+
+    <div class="top-actions">
+        <a href="/cric-home" class="btn-add">+ Add New Player</a>
+    </div>
+    
+    <table>
+        <tr>
+            <td>SR No.</td>
+            <td>Full Name</td>
+            <td>Email Address</td>
+            <td>Age</td>
+            <td>Total Matches</td>
+            <td>State</td>
+            <td>Edit</td>
+            <td>Delete</td>
+        </tr>
+
+        <% cricList.forEach((cricList1, srNum) => { %>
+        <tr>
+            <td><%= srNum + 1 %> </td>
+            <td><%= cricList1.name%> </td>
+            <td><%= cricList1.email%></td>
+            <td><%= cricList1.age%></td>
+            <td><%= cricList1.matches%></td>
+            <td><%= cricList1.state%></td>
+            <td><a href="/cric-edit/<%= cricList1._id %>" class="action-link btn-edit">Edit</a></td>
+            <td><a href="/cric-delete/<%= cricList1._id %>" class="action-link btn-delete">Delete</a></td>
+        </tr>
+        <% }) %>
+    </table>
+
+    <div class="nav-container">
+        <a href="/cric-home" class="btn-home">Back to Home</a>
+    </div>
+
+</body>
+</html>

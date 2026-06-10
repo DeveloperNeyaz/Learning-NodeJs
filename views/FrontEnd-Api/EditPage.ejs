@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Page</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+        padding: 2rem 1rem;
+      }
+
+      /* Card Container */
+      .form-container {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 500px;
+        padding: 2.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Top Bar Actions Navbar */
+      .form-nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.75rem;
+        border-bottom: 1px solid #e2e8f0;
+        list-style: none;
+      }
+
+      .form-nav a {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .nav-home {
+        color: #2563eb;
+      }
+
+      .nav-home:hover {
+        text-decoration: underline;
+      }
+
+      .nav-add {
+        color: #10b981;
+      }
+
+      .nav-add:hover {
+        text-decoration: underline;
+      }
+
+      /* Header */
+      .form-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .form-header h2 {
+        font-size: 1.8rem;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+      }
+
+      .form-header p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      /* Form Layout */
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+
+      /* Row configuration for First & Last Name */
+      .form-row {
+        display: flex;
+        gap: 1rem;
+      }
+
+      .form-row .form-group {
+        flex: 1;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4a5568;
+      }
+
+      /* Input Styles */
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        background-color: #f8fafc;
+        color: #333;
+        transition: all 0.2s ease;
+      }
+
+      /* Profile Pic Upload Styling */
+      input[type="file"] {
+        width: 100%;
+        padding: 0.5rem;
+        border: 1px dashed #cbd5e1;
+        border-radius: 6px;
+        background-color: #f8fafc;
+        font-size: 0.85rem;
+        color: #64748b;
+        cursor: pointer;
+      }
+
+      input[type="file"]::file-selector-button {
+        background-color: #e2e8f0;
+        color: #334155;
+        border: none;
+        padding: 0.4rem 0.75rem;
+        border-radius: 4px;
+        font-weight: 600;
+        margin-right: 0.75rem;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+      }
+
+      input[type="file"]::file-selector-button:hover {
+        background-color: #cbd5e1;
+      }
+
+      /* Focus state for inputs */
+      input:focus {
+        outline: none;
+        border-color: #2563eb;
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      /* Submit Button */
+      .btn-submit {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-submit:hover {
+        background-color: #1d4ed8;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="form-container">
+      <!-- Top Navigation Links -->
+      <ul class="form-nav">
+        <li><a href="/list-page" class="nav-home">← Home List Page</a></li>
+        <li><a href="/profile-page" class="nav-add">+ Add New Member</a></li>
+      </ul>
+
+      <!-- Header Titles -->
+      <div class="form-header">
+        <h2>Edit Page</h2>
+        <p>Update the current user record details below.</p>
+      </div>
+
+      <!-- Form Update Panel -->
+      <form action="/update-info/<%= edit1._id %>" method="POST">
+        <!-- Profile Picture -->
+        <div class="form-group">
+          <label for="profilePic">Profile Pic</label>
+          <input
+            type="file"
+            id="profilePic"
+            name="profilePic"
+            value="<%= edit1.profilePic %>"
+          />
+        </div>
+
+        <!-- Names in a neat Row split layout -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="FirstName">First Name</label>
+            <input
+              type="text"
+              id="FirstName"
+              name="FirstName"
+              value="<%= edit1.FirstName %>"
+            />
+          </div>
+          <div class="form-group">
+            <label for="LastName">Last Name</label>
+            <input
+              type="text"
+              id="LastName"
+              name="LastName"
+              value="<%= edit1.LastName %>"
+            />
+          </div>
+        </div>
+
+        <!-- Email Address -->
+        <div class="form-group">
+          <label for="Email">Email Id</label>
+          <input
+            type="email"
+            id="Email"
+            name="Email"
+            value="<%= edit1.Email %>"
+          />
+        </div>
+
+        <!-- Phone Number -->
+        <div class="form-group">
+          <label for="Phone">Phone No</label>
+          <input
+            type="tel"
+            id="Phone"
+            name="Phone"
+            value="<%= edit1.Phone %>"
+          />
+        </div>
+
+        <!-- Gender -->
+        <div class="form-group">
+          <label for="Gender">Gender</label>
+          <input
+            type="text"
+            id="Gender"
+            name="Gender"
+            value="<%= edit1.Gender %>"
+          />
+        </div>
+
+        <!-- Submit update button -->
+        <button type="submit" class="btn-submit">Update</button>
+      </form>
+    </div>
+  </body>
+</html>

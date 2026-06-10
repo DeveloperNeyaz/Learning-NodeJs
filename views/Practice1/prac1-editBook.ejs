@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit</title>
+  </head>
+  <body>
+    <h1>You can edit/Update your details</h1>
+    <form action="/update-book/<%= edit1._id %>" method="POST">
+      <label for="bookTitle">Book Title</label>
+      <input type="text" name="bookTitle" value="<%= edit1.bookTitle %>" />
+      <br /><br />
+
+      <label for="authorName">Author Name</label>
+      <input type="text" name="authorName" value="<%= edit1.authorName %>" />
+
+      <br /><br />
+
+      <label for="category">Category</label>
+      <input type="text" name="category" value="<%= edit1.category %>" />
+      <br /><br />
+      <button>Update</button>
+    </form>
+  </body>
+</html>

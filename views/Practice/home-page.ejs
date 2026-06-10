@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home Page</title>
+    <style>
+      /* General Reset */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f0f2f5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      /* Home Card */
+      .home-container {
+        background: #ffffff;
+        padding: 2.5rem;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+      }
+
+      h1 {
+        color: #333;
+        margin-bottom: 0.5rem;
+        font-size: 1.8rem;
+      }
+
+      p {
+        color: #777;
+        margin-bottom: 2rem;
+        font-size: 0.95rem;
+      }
+
+      /* Menu Actions */
+      .menu-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      /* Reusable Button Style */
+      .btn {
+        display: block;
+        padding: 0.9rem;
+        border-radius: 6px;
+        text-decoration: none;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* Specific Button Colors */
+      .btn-view {
+        background-color: #007bff;
+        color: white;
+      }
+
+      .btn-view:hover {
+        background-color: #0056b3;
+        transform: translateY(-2px);
+      }
+
+      .btn-add {
+        background-color: #28a745;
+        color: white;
+      }
+
+      .btn-add:hover {
+        background-color: #218838;
+        transform: translateY(-2px);
+      }
+
+      /* Subtle logout or back link */
+      .logout-link {
+        display: inline-block;
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: #999;
+        text-decoration: none;
+      }
+
+      .logout-link:hover {
+        color: #ff4d4d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="home-container">
+      <h1>Welcome Back</h1>
+      <p>Dashboard Management System</p>
+
+      <div class="menu-actions">
+        <a href="/member-list" class="btn btn-view">Memebr List</a>
+        <a href="/add-memebr-page" class="btn btn-add">Add New Member</a>
+      </div>
+
+      <a href="/logout" class="logout-link">Logout</a>
+    </div>
+  </body>
+</html>

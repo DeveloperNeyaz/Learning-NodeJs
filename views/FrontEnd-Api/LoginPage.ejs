@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Log In</title>
+    <style>
+      /* Reset basic styles */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      body {
+        background-color: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        color: #333;
+      }
+
+      /* Card Container */
+      .login-container {
+        background-color: #ffffff;
+        width: 100%;
+        max-width: 400px;
+        padding: 2.5rem;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      }
+
+      /* Header */
+      .login-header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      .login-header h2 {
+        font-size: 1.8rem;
+        color: #1a1a1a;
+        margin-bottom: 0.5rem;
+      }
+
+      .login-header p {
+        color: #666;
+        font-size: 0.9rem;
+      }
+
+      /* Form Layout */
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+
+      .label-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+
+      label {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: #4a5568;
+      }
+
+      .forgot-link {
+        font-size: 0.8rem;
+        font-weight: 500;
+      }
+
+      input[type="email"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1px solid #cbd5e1;
+        border-radius: 6px;
+        font-size: 0.95rem;
+        background-color: #f8fafc;
+        transition: all 0.2s ease;
+      }
+
+      /* Focus state for inputs */
+      input:focus {
+        outline: none;
+        border-color: #2563eb;
+        background-color: #fff;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      }
+
+      /* Submit Button */
+      .btn-login {
+        width: 100%;
+        padding: 0.75rem;
+        background-color: #2563eb;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 0.5rem;
+        transition: background-color 0.2s ease;
+      }
+
+      .btn-login:hover {
+        background-color: #1d4ed8;
+      }
+
+      /* Links & Footer */
+      a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      a:hover {
+        text-decoration: underline;
+      }
+
+      .form-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: #666;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <div class="login-header">
+        <h2>Welcome Back</h2>
+        <p>Please enter your details to sign in.</p>
+      </div>
+
+      <% if(error) { %>
+        <p style="color: red;"><%= error %></p>
+     <% } %>
+      <form class="login-form" action="/login-submit" method="POST">
+        <div class="form-group">
+          <label for="UserEmail">Email Address</label>
+          <input type="email" name="UserEmail" placeholder="Enter your email" />
+        </div>
+
+        <div class="form-group">
+          <div class="label-wrapper">
+            <label for="UserPassword">Password</label>
+          </div>
+          <input
+            type="password"
+            name="UserPassword"
+            placeholder="Enter your password"
+          />
+        </div>
+
+        <button type="submit" class="btn-login">Log In</button>
+
+        <div class="form-footer">
+          <p>Don't have an account? <a href="/register-page">Register</a></p>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

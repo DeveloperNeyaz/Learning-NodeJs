@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Details | Grandview University</title>
+    <style>
+      :root {
+        --primary: #064e3b; /* Deep Emerald */
+        --accent: #fbbf24; /* Warm Amber */
+        --bg-soft: #fdfcf7; /* Ivory Cream */
+        --text-main: #1f2937;
+        --glass: rgba(255, 255, 255, 0.9);
+        --transition: all 0.3s ease;
+      }
+
+      body {
+        background-color: var(--bg-soft);
+        margin: 0;
+        padding: 0;
+        font-family: "Segoe UI", Roboto, sans-serif;
+        color: var(--text-main);
+      }
+
+      /* --- Floating Navigation --- */
+      nav {
+        position: fixed;
+        top: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 1100px;
+        background: var(--glass);
+        backdrop-filter: blur(10px);
+        padding: 15px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-radius: 50px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .logo h1 {
+        font-size: 1.4rem;
+        color: var(--primary);
+        font-weight: 800;
+        letter-spacing: -1px;
+        margin: 0;
+      }
+      .nav-links {
+        display: flex;
+        list-style: none;
+        gap: 30px;
+        margin: 0;
+      }
+      .nav-links a {
+        text-decoration: none;
+        color: var(--text-main);
+        font-weight: 500;
+        transition: var(--transition);
+      }
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      /* --- Edit Form Container --- */
+      .edit-wrapper {
+        width: 800px; /* Slimmer than the list for better focus */
+        margin: 140px auto 80px;
+        background: white;
+        padding: 50px;
+        border-radius: 30px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.05);
+      }
+
+      h1 {
+        color: var(--primary);
+        font-size: 2rem;
+        margin-bottom: 10px;
+        text-align: center;
+      }
+
+      .subtitle {
+        text-align: center;
+        color: #6b7280;
+        margin-bottom: 40px;
+        font-size: 0.95rem;
+      }
+
+      /* --- Form Grid --- */
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+      }
+
+      .full-width {
+        grid-column: span 2;
+      }
+
+      .form-group {
+        display: flex;
+        flex-direction: column;
+      }
+
+      label {
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+        color: var(--primary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      input {
+        padding: 14px;
+        border: 2px solid #f3f4f6;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        background-color: #f9fafb;
+        transition: var(--transition);
+        outline: none;
+      }
+
+      input:focus {
+        border-color: var(--primary);
+        background-color: white;
+        box-shadow: 0 0 0 4px rgba(6, 78, 59, 0.05);
+      }
+
+      .update-btn {
+        width: 100%;
+        padding: 18px;
+        background: var(--primary);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: var(--transition);
+        margin-top: 30px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      .update-btn:hover {
+        background: var(--accent);
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+
+      .back-link {
+        display: block;
+        text-align: center;
+        margin-top: 20px;
+        color: #9ca3af;
+        text-decoration: none;
+        font-size: 0.9rem;
+      }
+
+      .back-link:hover {
+        color: var(--primary);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav>
+      <div class="logo">
+        <h1>GRANDview.</h1>
+      </div>
+      <ul class="nav-links">
+        <li><a href="/college-home-Page">Home Page</a></li>
+        <li><a href="#">Explore</a></li>
+        <li><a href="/program-page">Programs</a></li>
+        <li><a href="/college-list">List Page</a></li>
+        <li><a href="#">Research</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+
+    <div class="edit-wrapper">
+      <h1>Update Details</h1>
+      <p class="subtitle">
+        Modify the student information below to update the record.
+      </p>
+
+      <form action="/update-info/<%= ediit1._id %>" method="POST">
+        <div class="form-grid">
+          <!-- Full Name -->
+          <div class="form-group full-width">
+            <label for="fullName">Full Name</label>
+            <input
+              type="text"
+              name="fullName"
+              value="<%= ediit1.fullName %>"
+              required
+            />
+          </div>
+
+          <!-- Father Name -->
+          <div class="form-group">
+            <label for="fatherName">Father Name</label>
+            <input
+              type="text"
+              name="fatherName"
+              value="<%= ediit1.fatherName %>"
+              required
+            />
+          </div>
+
+          <!-- City -->
+          <div class="form-group">
+            <label for="City">City</label>
+            <input
+              type="text"
+              name="City"
+              value="<%= ediit1.City %>"
+              required
+            />
+          </div>
+
+          <!-- Previous Class -->
+          <div class="form-group">
+            <label for="PrevClass">Previous Class</label>
+            <input
+              type="text"
+              name="PrevClass"
+              value="<%= ediit1.PrevClass %>"
+              required
+            />
+          </div>
+
+          <!-- Roll Number -->
+          <div class="form-group">
+            <label for="rollNumber">Roll Number</label>
+            <input
+              type="text"
+              name="rollNumber"
+              value="<%= ediit1.rollNumber %>"
+              required
+            />
+          </div>
+
+          <!-- Date of Birth -->
+          <div class="form-group">
+            <label for="Dob">Date Of Birth</label>
+            <input type="text" name="Dob" value="<%= ediit1.Dob %>" required />
+          </div>
+
+          <!-- Course -->
+          <div class="form-group">
+            <label for="Course">Course</label>
+            <input
+              type="text"
+              name="Course"
+              value="<%= ediit1.Course %>"
+              required
+            />
+          </div>
+
+          <!-- Subject -->
+          <div class="form-group full-width">
+            <label for="Sub">Subject</label>
+            <input type="text" name="Sub" value="<%= ediit1.Sub %>" required />
+          </div>
+        </div>
+
+        <button type="submit" class="update-btn">Update Details</button>
+        <a href="/college-list" class="back-link">Cancel and go back</a>
+      </form>
+    </div>
+  </body>
+</html>
